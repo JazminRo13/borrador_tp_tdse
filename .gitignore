@@ -1,0 +1,15 @@
+# Compilacion de STM32CubeIDE
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.elf
+*.map
+*.list
+*.hex
+*.bin
+
+# Configuraciones locales
+*.launch
+.metadata/

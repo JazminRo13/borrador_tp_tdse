@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:sgraph="http://www.yakindu.org/sct/sgraph/2.0.0">
+<sgraph:Statechart xmi:id="_tasksensorboton000030" specification="@EventDriven&#10;@SuperSteps(no)&#10;&#10;interface:&#10;    in event EV_BTN_UP&#10;    in event EV_BTN_DOWN&#10;    in event EV_BTN_TICK&#10;    out event signal_down&#10;&#10;internal:&#10;    var tick : integer = 0&#10;    const BTN_DEBOUNCE_MS : integer = 20" name="task_sensor_boton">
+<regions xmi:id="_tasksensorboton000031" name="main region">
+    <vertices xsi:type="sgraph:Entry" xmi:id="_tasksensorboton000001">
+      <outgoingTransitions xmi:id="_tasksensorboton000016" target="_tasksensorboton000004"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_tasksensorboton000004" name="ST_BTN_UP" incomingTransitions="_tasksensorboton000016 _tasksensorboton000020 _tasksensorboton000028">
+      <outgoingTransitions xmi:id="_tasksensorboton000018" specification="EV_BTN_DOWN / tick = BTN_DEBOUNCE_MS" target="_tasksensorboton000007"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_tasksensorboton000007" name="ST_BTN_FALLING" specification="EV_BTN_TICK [tick &gt; 0] / tick -= 1" incomingTransitions="_tasksensorboton000018">
+      <outgoingTransitions xmi:id="_tasksensorboton000020" specification="EV_BTN_UP" target="_tasksensorboton000004"/>
+      <outgoingTransitions xmi:id="_tasksensorboton000022" specification="EV_BTN_TICK [tick == 0] /&#10;raise signal_down" target="_tasksensorboton000010"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_tasksensorboton000010" name="ST_BTN_DOWN" incomingTransitions="_tasksensorboton000022 _tasksensorboton000026">
+      <outgoingTransitions xmi:id="_tasksensorboton000024" specification="EV_BTN_UP / tick = BTN_DEBOUNCE_MS" target="_tasksensorboton000013"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_tasksensorboton000013" name="ST_BTN_RISING" specification="EV_BTN_TICK [tick &gt; 0] / tick -= 1" incomingTransitions="_tasksensorboton000024">
+      <outgoingTransitions xmi:id="_tasksensorboton000026" specification="EV_BTN_DOWN" target="_tasksensorboton000010"/>
+      <outgoingTransitions xmi:id="_tasksensorboton000028" specification="EV_BTN_TICK [tick == 0]" target="_tasksensorboton000004"/>
+    </vertices>
+</regions>
+</sgraph:Statechart>
+<notation:Diagram xmi:id="_tasksensorboton000032" type="org.yakindu.sct.ui.editor.editor.StatechartDiagramEditor" element="_tasksensorboton000030" measurementUnit="Pixel">
+<children xmi:id="_tasksensorboton000033" type="Region" element="_tasksensorboton000031">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000034" type="RegionName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000035"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000036"/>
+</children>
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000037" type="RegionCompartment" fontName="Verdana" lineColor="4210752">
+<children xmi:id="_tasksensorboton000002" type="Entry" element="_tasksensorboton000001">
+<children xmi:id="_tasksensorboton000038" type="BorderItemLabelContainer">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000039" type="BorderItemLabel">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000040"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000041"/>
+</children>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000042" fontName="Verdana" lineColor="4210752"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000043"/>
+</children>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000044" fontName="Verdana" fillColor="0" lineColor="16777215"/>
+<styles xsi:type="notation:NamedStyle" xmi:id="_tasksensorboton000045" name="allowColors"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000046" x="40" y="80" width="15" height="15"/>
+</children>
+<children xmi:id="_tasksensorboton000005" type="State" element="_tasksensorboton000004">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000047" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000048"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000049"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000050" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000051" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000052"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000053" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000054" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000055"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_tasksensorboton000056" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000057" x="140" y="55" width="200" height="70"/>
+</children>
+<children xmi:id="_tasksensorboton000008" type="State" element="_tasksensorboton000007">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000058" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000059"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000060"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000061" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000062" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000063"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000064" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000065" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000066"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_tasksensorboton000067" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000068" x="700" y="55" width="280" height="70"/>
+</children>
+<children xmi:id="_tasksensorboton000011" type="State" element="_tasksensorboton000010">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000069" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000070"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000071"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000072" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000073" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000074"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000075" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000076" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000077"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_tasksensorboton000078" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000079" x="700" y="320" width="280" height="70"/>
+</children>
+<children xmi:id="_tasksensorboton000014" type="State" element="_tasksensorboton000013">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000080" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000081"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000082"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000083" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000084" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000085"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_tasksensorboton000086" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000087" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000088"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_tasksensorboton000089" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000090" x="80" y="320" width="280" height="70"/>
+</children>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000091"/>
+</children>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000092" fontName="Verdana" fillColor="16448250" lineColor="12632256"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000093" x="460" y="10" width="1060" height="450"/>
+</children>
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000094" type="StatechartText" fontName="Verdana" lineColor="4210752">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000095" type="StatechartName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000096"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000097"/>
+</children>
+<children xsi:type="notation:Shape" xmi:id="_tasksensorboton000098" type="StatechartTextExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000099"/>
+</children>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_tasksensorboton000100" x="10" y="10" width="420" height="450"/>
+</children>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_tasksensorboton000101" name="inlineDefinitionSection"/>
+<styles xsi:type="notation:DiagramStyle" xmi:id="_tasksensorboton000102"/>
+<edges xmi:id="_tasksensorboton000017" type="Transition" element="_tasksensorboton000016" source="_tasksensorboton000002" target="_tasksensorboton000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000103" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000104"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000105" x="0" y="10"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000106" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000107" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000108" points="[0, 0, -85, -3]$[85, 3, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000109" id="(1.000,0.467)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000110" id="(0.000,0.500)"/>
+</edges>
+<edges xmi:id="_tasksensorboton000019" type="Transition" element="_tasksensorboton000018" source="_tasksensorboton000005" target="_tasksensorboton000008">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000111" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000112"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000113" x="0" y="14"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000114" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000115" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000116" points="[0, 0, -360, 0]$[360, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000117" id="(1.000,0.743)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000118" id="(0.000,0.743)"/>
+</edges>
+<edges xmi:id="_tasksensorboton000021" type="Transition" element="_tasksensorboton000020" source="_tasksensorboton000008" target="_tasksensorboton000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000119" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000120"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000121" x="0" y="14"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000122" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000123" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000124" points="[0, 0, 360, 0]$[-360, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000125" id="(0.000,0.243)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000126" id="(1.000,0.243)"/>
+</edges>
+<edges xmi:id="_tasksensorboton000023" type="Transition" element="_tasksensorboton000022" source="_tasksensorboton000008" target="_tasksensorboton000011">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000127" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000128"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000129" x="0" y="95"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000130" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000131" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000132" points="[0, 0, 0, -195]$[0, 195, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000133" id="(0.500,1.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000134" id="(0.500,0.000)"/>
+</edges>
+<edges xmi:id="_tasksensorboton000025" type="Transition" element="_tasksensorboton000024" source="_tasksensorboton000011" target="_tasksensorboton000014">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000135" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000136"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000137" x="0" y="14"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000138" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000139" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000140" points="[0, 0, 340, 0]$[-340, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000141" id="(0.000,0.243)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000142" id="(1.000,0.243)"/>
+</edges>
+<edges xmi:id="_tasksensorboton000027" type="Transition" element="_tasksensorboton000026" source="_tasksensorboton000014" target="_tasksensorboton000011">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000143" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000144"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000145" x="0" y="14"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000146" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000147" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000148" points="[0, 0, -340, 0]$[340, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000149" id="(1.000,0.743)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000150" id="(0.000,0.743)"/>
+</edges>
+<edges xmi:id="_tasksensorboton000029" type="Transition" element="_tasksensorboton000028" source="_tasksensorboton000014" target="_tasksensorboton000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_tasksensorboton000151" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_tasksensorboton000152"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_tasksensorboton000153" x="0" y="95"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_tasksensorboton000154" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_tasksensorboton000155" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_tasksensorboton000156" points="[0, 0, 0, 195]$[0, -195, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000157" id="(0.429,0.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_tasksensorboton000158" id="(0.300,1.000)"/>
+</edges>
+</notation:Diagram>
+</xmi:XMI>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:sgraph="http://www.yakindu.org/sct/sgraph/2.0.0">
+<sgraph:Statechart xmi:id="_taskactuator000042" specification="@EventDriven&#10;@SuperSteps(no)&#10;&#10;interface:&#10;    in event EV_ACT_OFF&#10;    in event EV_ACT_ON&#10;    in event EV_ACT_BLINK&#10;    in event EV_ACT_DOUBLE&#10;    in event EV_ACT_TICK&#10;&#10;internal:&#10;    var tick : integer = 0&#10;    var phase : integer = 0&#10;    const BLINK_ON_MS : integer = 500&#10;    const DOUBLE_ON1_MS : integer = 100&#10;    operation task_actuator_write(on : boolean)&#10;    operation task_actuator_next_phase()" name="task_actuator">
+<regions xmi:id="_taskactuator000043" name="main region">
+    <vertices xsi:type="sgraph:Entry" xmi:id="_taskactuator000001">
+      <outgoingTransitions xmi:id="_taskactuator000016" target="_taskactuator000004"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_taskactuator000004" name="ST_ACT_OFF" specification="entry / task_actuator_write(false)" incomingTransitions="_taskactuator000016 _taskactuator000020 _taskactuator000028 _taskactuator000036">
+      <outgoingTransitions xmi:id="_taskactuator000018" specification="EV_ACT_ON" target="_taskactuator000007"/>
+      <outgoingTransitions xmi:id="_taskactuator000026" specification="EV_ACT_BLINK" target="_taskactuator000010"/>
+      <outgoingTransitions xmi:id="_taskactuator000034" specification="EV_ACT_DOUBLE" target="_taskactuator000013"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_taskactuator000007" name="ST_ACT_ON" specification="entry / task_actuator_write(true)" incomingTransitions="_taskactuator000018 _taskactuator000032 _taskactuator000040">
+      <outgoingTransitions xmi:id="_taskactuator000020" specification="EV_ACT_OFF" target="_taskactuator000004"/>
+      <outgoingTransitions xmi:id="_taskactuator000030" specification="EV_ACT_DOUBLE" target="_taskactuator000013"/>
+      <outgoingTransitions xmi:id="_taskactuator000038" specification="EV_ACT_BLINK" target="_taskactuator000010"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_taskactuator000010" name="ST_ACT_BLINK" specification="entry / phase = 0; tick = BLINK_ON_MS; task_actuator_write(true)&#10;EV_ACT_TICK [tick &gt; 0] / tick -= 1&#10;EV_ACT_TICK [tick == 0] / task_actuator_next_phase()" incomingTransitions="_taskactuator000024 _taskactuator000026 _taskactuator000038">
+      <outgoingTransitions xmi:id="_taskactuator000022" specification="EV_ACT_DOUBLE" target="_taskactuator000013"/>
+      <outgoingTransitions xmi:id="_taskactuator000028" specification="EV_ACT_OFF" target="_taskactuator000004"/>
+      <outgoingTransitions xmi:id="_taskactuator000040" specification="EV_ACT_ON" target="_taskactuator000007"/>
+    </vertices>
+    <vertices xsi:type="sgraph:State" xmi:id="_taskactuator000013" name="ST_ACT_DOUBLE" specification="entry / phase = 0; tick = DOUBLE_ON1_MS; task_actuator_write(true)&#10;EV_ACT_TICK [tick &gt; 0] / tick -= 1&#10;EV_ACT_TICK [tick == 0] / task_actuator_next_phase()" incomingTransitions="_taskactuator000022 _taskactuator000030 _taskactuator000034">
+      <outgoingTransitions xmi:id="_taskactuator000024" specification="EV_ACT_BLINK" target="_taskactuator000010"/>
+      <outgoingTransitions xmi:id="_taskactuator000032" specification="EV_ACT_ON" target="_taskactuator000007"/>
+      <outgoingTransitions xmi:id="_taskactuator000036" specification="EV_ACT_OFF" target="_taskactuator000004"/>
+    </vertices>
+</regions>
+</sgraph:Statechart>
+<notation:Diagram xmi:id="_taskactuator000044" type="org.yakindu.sct.ui.editor.editor.StatechartDiagramEditor" element="_taskactuator000042" measurementUnit="Pixel">
+<children xmi:id="_taskactuator000045" type="Region" element="_taskactuator000043">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000046" type="RegionName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000047"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000048"/>
+</children>
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000049" type="RegionCompartment" fontName="Verdana" lineColor="4210752">
+<children xmi:id="_taskactuator000002" type="Entry" element="_taskactuator000001">
+<children xmi:id="_taskactuator000050" type="BorderItemLabelContainer">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000051" type="BorderItemLabel">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000052"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000053"/>
+</children>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000054" fontName="Verdana" lineColor="4210752"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000055"/>
+</children>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000056" fontName="Verdana" fillColor="0" lineColor="16777215"/>
+<styles xsi:type="notation:NamedStyle" xmi:id="_taskactuator000057" name="allowColors"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000058" x="30" y="100" width="15" height="15"/>
+</children>
+<children xmi:id="_taskactuator000005" type="State" element="_taskactuator000004">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000059" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000060"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000061"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000062" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000063" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000064"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000065" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000066" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000067"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_taskactuator000068" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000069" x="100" y="60" width="380" height="100"/>
+</children>
+<children xmi:id="_taskactuator000008" type="State" element="_taskactuator000007">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000070" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000071"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000072"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000073" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000074" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000075"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000076" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000077" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000078"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_taskactuator000079" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000080" x="940" y="60" width="380" height="100"/>
+</children>
+<children xmi:id="_taskactuator000011" type="State" element="_taskactuator000010">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000081" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000082"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000083"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000084" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000085" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000086"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000087" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000088" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000089"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_taskactuator000090" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000091" x="100" y="600" width="380" height="120"/>
+</children>
+<children xmi:id="_taskactuator000014" type="State" element="_taskactuator000013">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000092" type="StateName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000093"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000094"/>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000095" type="StateTextCompartment">
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000096" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000097"/>
+</children>
+</children>
+<children xsi:type="notation:Compartment" xmi:id="_taskactuator000098" type="StateFigureCompartment"/>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000099" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000100"/>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_taskactuator000101" name="isHorizontal" booleanValue="true"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000102" x="940" y="600" width="380" height="120"/>
+</children>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000103"/>
+</children>
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000104" fontName="Verdana" fillColor="16448250" lineColor="12632256"/>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000105" x="460" y="10" width="1420" height="780"/>
+</children>
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000106" type="StatechartText" fontName="Verdana" lineColor="4210752">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000107" type="StatechartName">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000108"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000109"/>
+</children>
+<children xsi:type="notation:Shape" xmi:id="_taskactuator000110" type="StatechartTextExpression" fontName="Verdana" lineColor="4210752">
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000111"/>
+</children>
+<layoutConstraint xsi:type="notation:Bounds" xmi:id="_taskactuator000112" x="10" y="10" width="420" height="780"/>
+</children>
+<styles xsi:type="notation:BooleanValueStyle" xmi:id="_taskactuator000113" name="inlineDefinitionSection"/>
+<styles xsi:type="notation:DiagramStyle" xmi:id="_taskactuator000114"/>
+<edges xmi:id="_taskactuator000017" type="Transition" element="_taskactuator000016" source="_taskactuator000002" target="_taskactuator000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000115" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000116"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000117" x="0" y="10"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000118" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000119" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000120" points="[0, 0, -55, -3]$[55, 3, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000121" id="(1.000,0.467)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000122" id="(0.000,0.500)"/>
+</edges>
+<edges xmi:id="_taskactuator000019" type="Transition" element="_taskactuator000018" source="_taskactuator000005" target="_taskactuator000008">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000123" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000124"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000125" x="0" y="-12"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000126" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000127" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000128" points="[0, 0, -460, 0]$[460, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000129" id="(1.000,0.250)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000130" id="(0.000,0.250)"/>
+</edges>
+<edges xmi:id="_taskactuator000021" type="Transition" element="_taskactuator000020" source="_taskactuator000008" target="_taskactuator000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000131" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000132"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000133" x="0" y="14"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000134" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000135" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000136" points="[0, 0, 460, 0]$[-460, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000137" id="(0.000,0.750)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000138" id="(1.000,0.750)"/>
+</edges>
+<edges xmi:id="_taskactuator000023" type="Transition" element="_taskactuator000022" source="_taskactuator000011" target="_taskactuator000014">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000139" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000140"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000141" x="0" y="-12"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000142" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000143" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000144" points="[0, 0, -460, 0]$[460, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000145" id="(1.000,0.250)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000146" id="(0.000,0.250)"/>
+</edges>
+<edges xmi:id="_taskactuator000025" type="Transition" element="_taskactuator000024" source="_taskactuator000014" target="_taskactuator000011">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000147" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000148"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000149" x="0" y="14"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000150" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000151" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000152" points="[0, 0, 460, 0]$[-460, 0, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000153" id="(0.000,0.750)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000154" id="(1.000,0.750)"/>
+</edges>
+<edges xmi:id="_taskactuator000027" type="Transition" element="_taskactuator000026" source="_taskactuator000005" target="_taskactuator000011">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000155" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000156"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000157" x="0" y="55"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000158" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000159" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000160" points="[0, 0, 0, -440]$[0, 440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000161" id="(0.150,1.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000162" id="(0.150,0.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000029" type="Transition" element="_taskactuator000028" source="_taskactuator000011" target="_taskactuator000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000163" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000164"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000165" x="0" y="55"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000166" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000167" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000168" points="[0, 0, 0, 440]$[0, -440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000169" id="(0.450,0.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000170" id="(0.450,1.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000031" type="Transition" element="_taskactuator000030" source="_taskactuator000008" target="_taskactuator000014">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000171" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000172"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000173" x="0" y="-65"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000174" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000175" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000176" points="[0, 0, 0, -440]$[0, 440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000177" id="(0.850,1.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000178" id="(0.850,0.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000033" type="Transition" element="_taskactuator000032" source="_taskactuator000014" target="_taskactuator000008">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000179" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000180"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000181" x="0" y="-50"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000182" routing="Rectilinear" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000183" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000184" points="[0, 0, 0, 440]$[0, -440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000185" id="(0.550,0.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000186" id="(0.550,1.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000035" type="Transition" element="_taskactuator000034" source="_taskactuator000005" target="_taskactuator000014">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000187" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000188"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000189" x="-140" y="-12"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000190" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000191" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000192" points="[0, 0, -574, -440]$[574, 440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000193" id="(0.950,1.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000194" id="(0.250,0.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000037" type="Transition" element="_taskactuator000036" source="_taskactuator000014" target="_taskactuator000005">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000195" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000196"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000197" x="-140" y="-12"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000198" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000199" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000200" points="[0, 0, 593, 440]$[-593, -440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000201" id="(0.100,0.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000202" id="(0.750,1.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000039" type="Transition" element="_taskactuator000038" source="_taskactuator000008" target="_taskactuator000011">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000203" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000204"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000205" x="-140" y="-12"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000206" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000207" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000208" points="[0, 0, 574, -440]$[-574, 440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000209" id="(0.050,1.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000210" id="(0.750,0.000)"/>
+</edges>
+<edges xmi:id="_taskactuator000041" type="Transition" element="_taskactuator000040" source="_taskactuator000011" target="_taskactuator000008">
+<children xsi:type="notation:DecorationNode" xmi:id="_taskactuator000211" type="TransitionExpression">
+<styles xsi:type="notation:ShapeStyle" xmi:id="_taskactuator000212"/>
+<layoutConstraint xsi:type="notation:Location" xmi:id="_taskactuator000213" x="-140" y="-12"/>
+</children>
+<styles xsi:type="notation:ConnectorStyle" xmi:id="_taskactuator000214" lineColor="4210752"/>
+<styles xsi:type="notation:FontStyle" xmi:id="_taskactuator000215" fontName="Verdana"/>
+<bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_taskactuator000216" points="[0, 0, -593, 440]$[593, -440, 0, 0]"/>
+<sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000217" id="(0.900,0.000)"/>
+<targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_taskactuator000218" id="(0.250,1.000)"/>
+</edges>
+</notation:Diagram>
+</xmi:XMI>

@@ -42,6 +42,5 @@ Aplicación *bare metal* en C, disparada por eventos, con un ejecutivo cíclico 
 | :-------- | :-------- |
 | [Memoria del trabajo](Memoria_Video_Codigo.md) | Informe completo |
 | [Código](firmware) | Proyecto de STM32CubeIDE |
-| [Guía de configuración](firmware/README.md) | Cómo abrir, compilar y probar el proyecto |
 | [Imagenes](Imagenes) | Figuras de la memoria |
 | [Diagramas de estado](Statecharts) | Archivos `.ysc` de itemis CREATE |

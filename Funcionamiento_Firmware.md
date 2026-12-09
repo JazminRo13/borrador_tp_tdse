@@ -115,6 +115,6 @@ Los cambios de modo los decide `task_system_mode_statechart()`, que calcula en c
 
 ## 6. Pruebas
 
-- **En la placa:** depuración con OpenOCD y semihosting. Pruebas de la sección 6 del `firmware/README.md`. Aprobados el 19/11/2026: pulsadores, joystick, menú, nombre del modo y guardado en Flash.
+- **En la placa:** depuración con OpenOCD y semihosting. Aprobados el 19/11/2026: pulsadores, joystick, menú, nombre del modo y guardado en Flash.
 - **Tiempos:** el guardado en Flash graba un half-word por tick (unos 50 a 70 µs cada uno) y debe mantener el `WCET` de `task_system` por debajo de 1 ms (a medir). El borrado de la página (22,6 ms, también con `HAL_FLASHEx_Erase_IT()`) solo ocurre al arrancar si hay que compactar, o con la página llena durante el `SETUP` (más de 12 guardados tras un arranque): esa es la única excepción de RNF-02. Falta medir el reposo y la navegación.
 - **Pulsadores:** los tres llevan el circuito de B1 y son activos en bajo.
